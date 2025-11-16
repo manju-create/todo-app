@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex: 1;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #34495e;
+    color: white;
+    padding: 1rem;
+}
+
+.content {
+    flex: 1;
+    padding: 1rem;
+}
+
+.project-item {
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+    background-color: #4a6278;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-item:hover {
+    background-color: #5a7288;
+}
+
+.todo-item {
+    padding: 1rem;
+    margin: 0.5rem 0;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.todo-item.high {
+    border-left: 4px solid #e74c3c;
+}
+
+.todo-item.medium {
+    border-left: 4px solid #f39c12;
+}
+
+.todo-item.low {
+    border-left: 4px solid #27ae60;
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+.delete-project, .delete-todo {
+    background-color: #e74c3c;
+    padding: 0.2rem 0.5rem;
+}
+
+.delete-project:hover, .delete-todo:hover {
+    background-color: #c0392b;
+}
+
+.hidden {
+    display: none;
+}
+/* Add these to your existing CSS */
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.close:hover {
+    color: #333;
+}
+
+/* Form Styles */
+#todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#todo-form input,
+#todo-form textarea,
+#todo-form select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+#todo-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#todo-form button {
+    background-color: #27ae60;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+#todo-form button:hover {
+    background-color: #219a52;
+}
+/* Add these to your existing CSS */
+
+.todo-item.high {
+    border-left: 4px solid #e74c3c;
+    background-color: #fdf2f2;
+}
+
+.todo-item.medium {
+    border-left: 4px solid #f39c12;
+    background-color: #fef9f2;
+}
+
+.todo-item.low {
+    border-left: 4px solid #27ae60;
+    background-color: #f2fdf2;
+}
+
+.todo-item.overdue {
+    background-color: #ffe6e6;
+    border-left: 4px solid #c0392b;
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+    background-color: #f8f9fa;
+}
+
+.todo-due {
+    font-size: 0.9rem;
+    color: #666;
+    margin-left: auto;
+    margin-right: 1rem;
+}
+
+.todo-due.overdue {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.todo-title {
+    flex: 1;
+}
+
+/* Improve project item styling */
+.project-item.active {
+    background-color: #3498db;
+}
+
+.project-item.active:hover {
+    background-color: #2980b9;
+}
