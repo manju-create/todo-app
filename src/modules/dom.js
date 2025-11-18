@@ -35,9 +35,10 @@ export const DOM = {
     if (!todosList || !currentProject) return;
     
     todosList.innerHTML = '';
-    currentProject.textContent = app.currentProject.name;
-    
+            currentProject.textContent = app.currentProject.name;
+
     app.currentProject.todos.forEach(todo => {
+    
         const isOverdue = todo.isOverdue();
         const todoElement = document.createElement('div');
         todoElement.className = `todo-item ${todo.priority} ${todo.completed ? 'completed' : ''} ${isOverdue ? 'overdue' : ''}`;
@@ -52,7 +53,7 @@ export const DOM = {
             <button class="delete-todo" data-id="${todo.id}">×</button>
         `;
         
-        // Add event listener for checkbox
+        // Add event listener for checkbox 
         const checkbox = todoElement.querySelector('input[type="checkbox"]');
         checkbox.addEventListener('change', () => {
             todo.toggleComplete();
@@ -93,7 +94,7 @@ export const DOM = {
             newTodoBtn.addEventListener('click', () => {
                 this.showTodoModal(app);
             });
-        }
+        } 
 
         // Add event delegation for delete buttons
         document.addEventListener('click', (e) => {
@@ -155,8 +156,8 @@ export const DOM = {
         const form = document.getElementById('todo-form');
         
         // Show modal
+                   
         modal.style.display = 'block';
-        
         // Close modal when X is clicked
         closeBtn.addEventListener('click', () => {
             modal.remove();

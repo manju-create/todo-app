@@ -4,11 +4,11 @@ import { Storage } from './storage.js';
 
 export class App {
     constructor() {
-        const savedData = Storage.load();
+        const loadedData = Storage.load();
         
-        if (savedData) {
-            this.projects = savedData.projects;
-            this.currentProject = this.projects.find(proj => proj.id === savedData.currentProjectId) || this.projects[0];
+        if (loadedData) {
+            this.projects = loadedData.projects;
+            this.currentProject = this.projects.find(proj => proj.id === loadedData.currentProjectId) || this.projects[0];
             this.defaultProject = this.projects[0];
         } else {
             this.projects = [];
@@ -19,14 +19,11 @@ export class App {
     }
 
     save() {
-        // Make sure projects exists before saving
         if (this.projects && this.currentProject) {
-            // Storage.save expects the full app instance so it can serialize projects
             Storage.save(this);
         }
     }
-
-    addProject(name) {
+     addProject(name) {
         const newProject = new Project(name);
         this.projects.push(newProject);
         this.save();
@@ -34,7 +31,7 @@ export class App {
     }
 
     deleteProject(projectId) {
-        this.projects = this.projects.filter(project => project.id !== projectId);
+        this.projects = this.projects.filter(project => project.id !== projectId);//creates new array with ele that pass the test
         if (this.currentProject.id === projectId) {
             this.currentProject = this.defaultProject;
         }
@@ -71,4 +68,4 @@ export class App {
         this.save();
         return todo;
     }
-}
+} 

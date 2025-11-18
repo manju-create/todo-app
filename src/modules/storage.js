@@ -5,7 +5,7 @@ import { Todo } from './todo.js';
 export const Storage = {
     save(app) {
         const data = {
-            projects: app.projects.map(project => ({
+            projects: app.projects.map(project => ({   //map trnsforms every elemment
                 id: project.id,
                 name: project.name,
                 todos: project.todos.map(todo => ({
@@ -26,28 +26,27 @@ export const Storage = {
     },
 
     load() {
-        const data = JSON.parse(localStorage.getItem('todoApp'));
-        if (!data) return null;
-        
-        const projects = data.projects.map(projData => {
+        const rawdata = JSON.parse(localStorage.getItem('todoApp'));
+        if (!rawdata) return null;
+        const projects = rawdata.projects.map(projData => {
             const project = new Project(projData.name);
             project.id = projData.id;
             project.todos = projData.todos.map(todoData => {
-                const todo = new Todo(
-                    todoData.title,
-                    todoData.description,
-                    todoData.dueDate,
-                    todoData.priority,
-                    todoData.notes
-                );
-                todo.id = todoData.id;
-                todo.completed = todoData.completed;
-                todo.createdAt = new Date(todoData.createdAt);
-                return todo;
+                    const todo = new Todo(
+                        todoData.title,
+                        todoData.description,
+                        todoData.dueDate,
+                        todoData.priority,
+                        todoData.notes
+                    );
+                    todo.id = todoData.id;
+                    todo.completed = todoData.completed;
+                    todo.createdAt = new Date(todoData.createdAt);
+                    return todo;
             });
             return project;
         });
 
-        return { projects, currentProjectId: data.currentProjectId };
+        return { projects, currentProjectId: rawdata.currentProjectId };
     }
 };

@@ -1,7 +1,6 @@
 export class Project {
     constructor(name) {
-        // Generate a simple id for the project so storage and lookups work
-        this.id = Date.now().toString();
+        this.id = Date.now().toString();   // date in ms
         this.name = name;
         this.todos = [];
     }
@@ -11,7 +10,7 @@ export class Project {
     }
 
     removeTodo(todoId) {
-        this.todos = this.todos.filter(todo => todo.id !== todoId);
+        this.todos = this.todos.filter(todo => todo.id !== todoId);// fiter creates new array with ele that pass the test
     }
 
     getTodo(todoId) {
